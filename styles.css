@@ -156,8 +156,17 @@ button {
   transition: transform 0.25s ease;
 }
 
-.brand-link:hover .brand-logo {
-  transform: scale(1.06) rotate(-2deg);
+.brand-logo-wordmark {
+  height: 40px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35));
+  transition: transform 0.25s ease;
+}
+
+.brand-link:hover .brand-logo,
+.brand-link:hover .brand-logo-wordmark {
+  transform: scale(1.03);
 }
 
 .brand-text span {
