@@ -336,6 +336,45 @@ button {
   border-radius: 12px;
 }
 
+.btn-store-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: default;
+}
+
+.btn-store-soon .soon-chip {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 167, 38, 0.16);
+  border: 1px solid rgba(255, 167, 38, 0.35);
+  color: var(--accent-gold);
+}
+
+.status-dev {
+  background: rgba(14, 34, 58, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  color: #7dd3fc;
+}
+
+.status-concept {
+  background: rgba(36, 20, 48, 0.86);
+  border: 1px solid rgba(244, 114, 182, 0.4);
+  color: #f9a8d4;
+}
+
 /* ==========================================================================
    1. Cinematic Parallax Hero
    ========================================================================== */
@@ -1363,6 +1402,22 @@ button {
   .hero-grid {
     grid-template-columns: 1.04fr 0.96fr;
     gap: 48px;
+  }
+
+  .games-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .game-card-mystery {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+  }
+
+  .game-card-mystery .game-card-media {
+    height: 100%;
+    aspect-ratio: 16 / 9;
   }
 
   .features-row {
