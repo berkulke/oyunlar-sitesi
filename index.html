@@ -1,17 +1,670 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Berk Ülke Oyunlar</title>
-<style>body{max-width:720px;margin:0 auto;padding:40px 20px;font:17px/1.6 system-ui,sans-serif;color:#2b1a10;background:#fffaf0}h1{line-height:1.2}img{width:100%;height:auto;border-radius:16px}a{color:#b5451b}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berk Ülke Games — Oynaması keyifli, unutması zor oyunlar</title>
+  <meta name="description" content="Berk Ülke Games, Türkiye'den bağımsız mobil oyun stüdyosu. Kebapçı, Berber, Kasaba ve yakında gelecek yeni dünyalarımızı keşfedin.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="canonical" href="https://oyunlar.berkulke.com/">
+
+  <!-- Favicons (derived from brand logo) -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Berk Ülke Games">
+  <meta property="og:url" content="https://oyunlar.berkulke.com/">
+  <meta property="og:title" content="Berk Ülke Games — Oynaması keyifli, unutması zor oyunlar">
+  <meta property="og:description" content="Türkiye'den bağımsız mobil oyun stüdyosu. Kebapçı şimdi Google Play'de! Berber, Kasaba ve yeni projelerimiz çok yakında.">
+  <meta property="og:image" content="https://oyunlar.berkulke.com/assets/og-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Berk Ülke Games — Oynaması keyifli, unutması zor oyunlar">
+  <meta name="twitter:description" content="Türkiye'den bağımsız mobil oyun stüdyosu. Kebapçı şimdi Google Play'de!">
+  <meta name="twitter:image" content="https://oyunlar.berkulke.com/assets/og-share.png">
+
+  <!-- Fonts: Preconnect + display=swap for 90+ mobile Lighthouse -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Berk Ülke Games",
+        "url": "https://oyunlar.berkulke.com/",
+        "logo": "https://oyunlar.berkulke.com/assets/logo.svg",
+        "email": "mailto:info@berkulke.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "TR"
+        }
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Kebapçı",
+        "applicationCategory": "Game",
+        "operatingSystem": "Android",
+        "genre": ["Simulation", "Casual", "Management"],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Berk Ülke Games"
+        },
+        "url": "https://play.google.com/store/apps/details?id=com.berkulke.kebapci",
+        "image": "https://oyunlar.berkulke.com/assets/images/kebapci-key-art.webp"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-<h1>Berk Ülke Oyunlar</h1>
-<h2>Kebapçı</h2>
-<img src="/kebapci/kapak.png" width="1024" height="500" alt="Kebapçı oyununun kapak görseli">
-<p>Küçük bir kebapçıyla başla, dükkanını büyüt, 8 şehirde şube aç. Yakında Google Play'de.</p>
-<p><a href="/kebapci/gizlilik/">Gizlilik politikası</a></p>
-<p>İletişim: <a href="mailto:info@berkulke.com">info@berkulke.com</a></p>
+  <a class="skip-link" href="#main" data-i18n="skip">İçeriğe geç</a>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="Berk Ülke Games">
+        <img class="brand-logo" src="/assets/logo.svg" alt="Berk Ülke Games Logo" width="42" height="42">
+        <span class="brand-text">Berk Ülke <span>Games</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#oyunlar" data-i18n="nav.games">Oyunlar</a>
+        <a href="#one-cikan" data-i18n="nav.featured">Öne Çıkan</a>
+        <a href="#studyo" data-i18n="nav.studio">Stüdyo</a>
+        <a href="#haberler" data-i18n="nav.news">Haberler</a>
+        <a href="#iletisim" data-i18n="nav.contact">İletişim</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Dil seçimi / Language switcher">
+          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobil menü">
+    <a href="#oyunlar" data-i18n="nav.games">Oyunlar</a>
+    <a href="#one-cikan" data-i18n="nav.featured">Öne Çıkan</a>
+    <a href="#studyo" data-i18n="nav.studio">Stüdyo</a>
+    <a href="#haberler" data-i18n="nav.news">Haberler</a>
+    <a href="#iletisim" data-i18n="nav.contact">İletişim</a>
+  </nav>
+
+  <main id="main">
+    <!-- 1. HERO SECTION -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <img class="hero-badge-logo" src="/assets/logo.svg" alt="" width="26" height="26" aria-hidden="true">
+            <span data-i18n="hero.badge">Türkiye'den Bağımsız Mobil Oyun Stüdyosu</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n-html="hero.title">
+            Oynaması keyifli, <span class="highlight">unutması zor</span> oyunlar
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Gündelik hayatın sıcaklığından ilham alan, samimi ve yüksek kaliteli mobil oyun dünyaları geliştiriyoruz. Küçük bir kebapçıdan canlı kasabalara kadar her dokunuşta keyif.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#oyunlar">
+              <span data-i18n="hero.ctaGames">Oyunlarımız</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.berkulke.kebapci" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+              </svg>
+              <span data-i18n="hero.ctaPlay">Google Play</span>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span class="hero-trust-item">
+              <span class="trust-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.trust1">Kebapçı şimdi yayında</span>
+            </span>
+            <span class="hero-trust-item">
+              <span data-i18n="hero.trust2">Simülasyon · Casual · Şehir Kurma</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Parallax Animated Collage of Game Worlds -->
+        <div class="hero-collage" id="heroCollage" aria-label="Berk Ülke Games oyun dünyaları kolajı">
+          <a href="#one-cikan" class="collage-card collage-main" data-parallax="0.04">
+            <img src="/assets/images/kebapci-key-art.webp" alt="Kebapçı oyun dünyası" width="1200" height="675" fetchpriority="high">
+            <span class="collage-label">
+              Kebapçı
+              <span class="collage-pill live" data-i18n="badge.live">Yayında</span>
+            </span>
+          </a>
+
+          <a href="#oyunlar" class="collage-card collage-sub-1" data-parallax="-0.03">
+            <img src="/assets/images/berber-key-art.webp" alt="Berber oyun dünyası" width="1200" height="675">
+            <span class="collage-label">
+              Berber
+              <span class="collage-pill" data-i18n="badge.soon">Yakında</span>
+            </span>
+          </a>
+
+          <a href="#oyunlar" class="collage-card collage-sub-2" data-parallax="0.05">
+            <img src="/assets/images/kasaba-key-art.webp" alt="Kasaba oyun dünyası" width="1200" height="675">
+            <span class="collage-label">
+              Kasaba
+              <span class="collage-pill" data-i18n="badge.soon">Yakında</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GAMES SHOWCASE -->
+    <section class="section" id="oyunlar">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="games.eyebrow">Oyun Portföyümüz</span>
+          <h2 class="section-title" data-i18n="games.title">Her biri özenle kurulan dünyalar</h2>
+          <p class="section-desc" data-i18n="games.desc">
+            Gündelik yaşamın en keyifli anlarını modern mobil oyun dinamikleriyle buluşturuyoruz.
+          </p>
+        </div>
+
+        <div class="games-grid">
+          <!-- Kebapçı -->
+          <article class="game-card reveal">
+            <div class="game-card-media">
+              <span class="status-badge status-live">
+                <span class="trust-dot" aria-hidden="true"></span>
+                <span data-i18n="badge.live">Yayında</span>
+              </span>
+              <img src="/assets/images/kebapci-key-art.webp" alt="Kebapçı mobil oyunu kapak görseli" width="1200" height="675" loading="lazy">
+            </div>
+            <div class="game-card-body">
+              <div class="game-meta">
+                <h3 class="game-title">Kebapçı</h3>
+                <span class="genre-tag" data-i18n="games.kebapci.genre">Simülasyon · Yönetim</span>
+              </div>
+              <p class="game-desc" data-i18n="games.kebapci.desc">
+                Sıcacık bir Türk kebapçısını yönet! Döner kes, Adana ve lahmacun pişir, ekibini kur ve Türkiye'nin dört bir yanında yeni şubeler aç.
+              </p>
+              <div class="game-card-footer">
+                <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.berkulke.kebapci" target="_blank" rel="noopener noreferrer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                  </svg>
+                  <span data-i18n="games.playBtn">Google Play'den İndir</span>
+                </a>
+                <a class="soon-note" href="#one-cikan" data-i18n="games.details">Detaylar →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Berber -->
+          <article class="game-card reveal">
+            <div class="game-card-media">
+              <span class="status-badge status-soon" data-i18n="badge.soon">Yakında</span>
+              <img src="/assets/images/berber-key-art.webp" alt="Berber mobil oyunu kapak görseli" width="1200" height="675" loading="lazy">
+            </div>
+            <div class="game-card-body">
+              <div class="game-meta">
+                <h3 class="game-title">Berber</h3>
+                <span class="genre-tag" data-i18n="games.berber.genre">Simülasyon · Casual</span>
+              </div>
+              <p class="game-desc" data-i18n="games.berber.desc">
+                Şık ve samimi bir Türk berber dükkanı işlet. Müşterilerine özenle hizmet ver, yeni stiller aç ve mahallenin en sevilen salonunu büyüt.
+              </p>
+              <div class="game-card-footer">
+                <span class="soon-note" data-i18n="games.inDev">Geliştirme aşamasında</span>
+                <span class="genre-tag" data-i18n="badge.soon">Yakında</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kasaba -->
+          <article class="game-card reveal">
+            <div class="game-card-media">
+              <span class="status-badge status-soon" data-i18n="badge.soon">Yakında</span>
+              <img src="/assets/images/kasaba-key-art.webp" alt="Kasaba mobil oyunu kapak görseli" width="1200" height="675" loading="lazy">
+            </div>
+            <div class="game-card-body">
+              <div class="game-meta">
+                <h3 class="game-title">Kasaba</h3>
+                <span class="genre-tag" data-i18n="games.kasaba.genre">Kasaba Kurma</span>
+              </div>
+              <p class="game-desc" data-i18n="games.kasaba.desc">
+                Kendi canlı Türk kasabanı sıfırdan kur ve büyüt. Meydanlar, çarşılar, sahil sokakları ve mutlu sakinlerle yaşayan bir dünya tasarla.
+              </p>
+              <div class="game-card-footer">
+                <span class="soon-note" data-i18n="games.inDev">Geliştirme aşamasında</span>
+                <span class="genre-tag" data-i18n="badge.soon">Yakında</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mystery Teaser Card -->
+          <article class="game-card game-card-mystery reveal">
+            <div class="game-card-media">
+              <span class="status-badge status-mystery" data-i18n="badge.mystery">Gizemli Proje</span>
+              <img src="/assets/images/mystery-key-art.webp" alt="Yeni oyun geliyor gizemli siluet görseli" width="1200" height="675" loading="lazy">
+            </div>
+            <div class="game-card-body">
+              <div class="game-meta">
+                <h3 class="game-title" data-i18n="games.mystery.title">Yeni oyun geliyor</h3>
+                <span class="genre-tag" data-i18n="games.mystery.genre">Sürpriz Tür</span>
+              </div>
+              <p class="game-desc" data-i18n="games.mystery.desc">
+                Stüdyomuzun perde arkasında yepyeni, daha büyük ölçekli bir proje şekilleniyor. İlk ipuçları ve duyurular için takipte kalın.
+              </p>
+              <div class="game-card-footer">
+                <span class="soon-note" data-i18n="games.mystery.note">Çok yakında duyurulacak</span>
+                <a class="soon-note" href="#iletisim" data-i18n="games.follow">Takip et →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED GAME: KEBAPÇI -->
+    <section class="section" id="one-cikan">
+      <div class="container">
+        <div class="featured-block reveal">
+          <div class="featured-top">
+            <div>
+              <span class="section-eyebrow" data-i18n="featured.eyebrow">Öne Çıkan Oyun</span>
+              <div class="featured-title-row">
+                <h2 class="featured-title">Kebapçı</h2>
+                <span class="status-badge status-live" style="position:static;">
+                  <span class="trust-dot" aria-hidden="true"></span>
+                  <span data-i18n="featured.liveBadge">Google Play'de Yayında</span>
+                </span>
+              </div>
+              <p class="featured-lead" data-i18n="featured.lead">
+                Küçük bir ocakbaşı tezgâhından Türkiye çapında sevilen bir lezzet zincirine uzanan yolculuk. Hızlı servis, zengin Türk mutfağı ve stratejik büyüme tek oyunda.
+              </p>
+            </div>
+
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.berkulke.kebapci" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+              </svg>
+              <span data-i18n="featured.cta">Google Play'de Oyna</span>
+            </a>
+          </div>
+
+          <!-- 3 Interactive Screenshot Slots -->
+          <div class="screenshots-grid">
+            <button type="button" class="screenshot-slot" data-lightbox-src="/assets/images/kebapci-screen-1.webp" data-lightbox-key="featured.shot1">
+              <img src="/assets/images/kebapci-screen-1.webp" alt="Kebapçı mangal ve fırın sahnesi" width="1200" height="675" loading="lazy">
+              <span class="screenshot-caption">
+                <span data-i18n="featured.shot1">Mangal, Döner ve Taş Fırın</span>
+                <span aria-hidden="true">⤢</span>
+              </span>
+            </button>
+
+            <button type="button" class="screenshot-slot" data-lightbox-src="/assets/images/kebapci-screen-2.webp" data-lightbox-key="featured.shot2">
+              <img src="/assets/images/kebapci-screen-2.webp" alt="Kebapçı restoran salonu ve müşteriler" width="1200" height="675" loading="lazy">
+              <span class="screenshot-caption">
+                <span data-i18n="featured.shot2">Sıcak Atmosfer ve Mutlu Müşteriler</span>
+                <span aria-hidden="true">⤢</span>
+              </span>
+            </button>
+
+            <button type="button" class="screenshot-slot" data-lightbox-src="/assets/images/kebapci-screen-3.webp" data-lightbox-key="featured.shot3">
+              <img src="/assets/images/kebapci-screen-3.webp" alt="Kebapçı Türkiye geneli şube haritası" width="1200" height="675" loading="lazy">
+              <span class="screenshot-caption">
+                <span data-i18n="featured.shot3">Türkiye'nin Dört Bir Yanında Şubeler</span>
+                <span aria-hidden="true">⤢</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Feature Icons Row -->
+          <div class="features-row">
+            <div class="feature-pill">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-i18n="featured.f1Title">Zengin Türk Mutfağı</h3>
+                <p data-i18n="featured.f1Desc">Döner, Adana kebap, çıtır lahmacun ve buz gibi ayran menüleri.</p>
+              </div>
+            </div>
+
+            <div class="feature-pill">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-i18n="featured.f2Title">Ekip Kur & Geliştir</h3>
+                <p data-i18n="featured.f2Desc">Ustalar ve garsonlar işe al, servis hızını ve kaliteyi artır.</p>
+              </div>
+            </div>
+
+            <div class="feature-pill">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-i18n="featured.f3Title">Yeni Şubeler Aç</h3>
+                <p data-i18n="featured.f3Desc">Farklı şehirlerde yeni restoranlar açarak lezzet zincirini büyüt.</p>
+              </div>
+            </div>
+
+            <div class="feature-pill">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-i18n="featured.f4Title">Dekor & Yükseltmeler</h3>
+                <p data-i18n="featured.f4Desc">Dükkanını özelleştir, ekipmanlarını güçlendir ve zirveye çık.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. STUDIO & NUMBERS -->
+    <section class="section" id="studyo">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="studio.eyebrow">Stüdyomuz</span>
+          <h2 class="section-title" data-i18n="studio.title">Gündelik hayattan büyük dünyalara</h2>
+          <p class="section-desc" data-i18n="studio.desc">
+            Berk Ülke Games, Türkiye'de kurulmuş büyüyen bir bağımsız mobil oyun stüdyosudur.
+          </p>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-story reveal">
+            <p data-i18n="studio.p1">
+              Bizim için iyi bir oyun; ilk dokunuşta gülümseten, akıcı oynanışıyla saatlerin nasıl geçtiğini unutturan ve kendine has bir ruhu olan oyundur. Gündelik hayatın samimi detaylarını — bir kebapçının telaşını, mahalle berberinin sohbetini ya da hareketli bir kasabanın ritmini — renkli mobil deneyimlere dönüştürüyoruz.
+            </p>
+            <p data-i18n="studio.p2">
+              Vizyonumuz; rahatlatıcı casual ve simülasyon oyunlarıyla başladığımız bu yolculuğu, zamanla çok daha büyük, derin ve uluslararası ölçekte ses getiren profesyonel yapımlarla büyütmek.
+            </p>
+          </div>
+
+          <div class="pillars-list reveal">
+            <div class="pillar-card">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-i18n="studio.pillar1Title">Oyuncu Odaklı Tasarım</h3>
+                <p data-i18n="studio.pillar1Desc">Hızlı öğrenilen, akıcı, dengeli ve her yaştan oyuncunun keyif alacağı mekanikler.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                  <path d="M2 12h20"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-i18n="studio.pillar2Title">Yerel Ruh, Evrensel Kalite</h3>
+                <p data-i18n="studio.pillar2Desc">Kültürümüzün sıcaklığını tüm dünyadaki oyuncuların seveceği modern sanat diliyle sunuyoruz.</p>
+              </div>
+            </div>
+
+            <div class="pillar-card">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-i18n="studio.pillar3Title">Sürekli Büyüyen Vizyon</h3>
+                <p data-i18n="studio.pillar3Desc">Casual ve simülasyondan daha büyük ölçekli yapımlara uzanan sağlam bir yol haritası.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Numbers Row (Placeholder Metrics) -->
+        <div class="stats-row reveal">
+          <div class="stat-card">
+            <div class="stat-value">4+</div>
+            <div class="stat-label" data-i18n="stats.games">Oyun & Proje</div>
+            <div class="stat-note" data-i18n="stats.gamesNote">Yayında ve geliştirme aşamasında</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-value">81</div>
+            <div class="stat-label" data-i18n="stats.cities">Şehir İlhamı</div>
+            <div class="stat-note" data-i18n="stats.citiesNote">Türkiye'nin her köşesinden renkler</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-value">100K+</div>
+            <div class="stat-label" data-i18n="stats.players">Hedeflenen Oyuncu</div>
+            <div class="stat-note" data-i18n="stats.playersNote">Her gün büyüyen topluluğumuz</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NEWS / UPDATES -->
+    <section class="section" id="haberler">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="news.eyebrow">Haberler & Güncellemeler</span>
+          <h2 class="section-title" data-i18n="news.title">Stüdyodan en son gelişmeler</h2>
+          <p class="section-desc" data-i18n="news.desc">
+            Yeni oyun duyuruları, güncelleme notları ve geliştirme günlüklerimiz.
+          </p>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card reveal">
+            <div class="news-meta">
+              <span class="news-tag" data-i18n="news.n1Tag">Yayınlandı</span>
+              <time class="news-date" datetime="2026-12-10" data-i18n="news.n1Date">Aralık 2026</time>
+            </div>
+            <h3 data-i18n="news.n1Title">Kebapçı Google Play'de Yayında!</h3>
+            <p data-i18n="news.n1Desc">
+              İlk amiral gemisi simülasyon oyunumuz Kebapçı artık Android cihazlarda! İlk şubenizi açın, döner ve Adana kebap ustası olun.
+            </p>
+          </article>
+
+          <article class="news-card reveal">
+            <div class="news-meta">
+              <span class="news-tag" data-i18n="news.n2Tag">Geliştirme Günlüğü</span>
+              <time class="news-date" datetime="2026-12-01" data-i18n="news.n2Date">Aralık 2026</time>
+            </div>
+            <h3 data-i18n="news.n2Title">Berber: Yeni Salon Mekaniği İlk Bakış</h3>
+            <p data-i18n="news.n2Desc">
+              Yakında gelecek Berber oyunumuzda saç & sakal tasarımları, müşteri memnuniyeti ve salon dekorasyonu sistemlerini test ediyoruz.
+            </p>
+          </article>
+
+          <article class="news-card reveal">
+            <div class="news-meta">
+              <span class="news-tag" data-i18n="news.n3Tag">Yol Haritası</span>
+              <time class="news-date" datetime="2026-11-18" data-i18n="news.n3Date">Kasım 2026</time>
+            </div>
+            <h3 data-i18n="news.n3Title">Kasaba ve Yeni Stüdyo Projeleri</h3>
+            <p data-i18n="news.n3Desc">
+              Kasaba kurma oyunumuzun sanat dili tamamlandı. Çok yakında erken erişim kayıtları ve gizemli projemizin ilk ipuçları paylaşılacak.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & SOCIALS -->
+    <section class="section" id="iletisim">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div>
+            <span class="section-eyebrow" data-i18n="contact.eyebrow">İletişim</span>
+            <h2 class="section-title" data-i18n="contact.title">Bizimle iletişime geçin</h2>
+            <p class="section-desc" data-i18n="contact.desc">
+              Oyunlarımız hakkında geri bildirim, iş birliği, basın veya destek talepleriniz için bize her zaman ulaşabilirsiniz.
+            </p>
+
+            <div class="email-row">
+              <a class="email-pill" href="mailto:info@berkulke.com">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <span>info@berkulke.com</span>
+              </a>
+
+              <button type="button" class="btn btn-secondary btn-sm" id="copyEmailBtn" data-i18n="contact.copy">E-postayı Kopyala</button>
+            </div>
+          </div>
+
+          <div class="social-grid" aria-label="Sosyal medya bağlantıları">
+            <a class="social-card" href="https://instagram.com/berkulkegames" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <a class="social-card" href="https://youtube.com/@berkulkegames" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/>
+                <path d="m10 15 5-3-5-3z"/>
+              </svg>
+              <span>YouTube</span>
+            </a>
+
+            <a class="social-card" href="https://tiktok.com/@berkulkegames" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+              </svg>
+              <span>TikTok</span>
+            </a>
+
+            <a class="social-card" href="https://x.com/berkulkegames" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              <span>X (Twitter)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand-link" href="#top" style="margin-bottom: 14px;">
+            <img class="brand-logo" src="/assets/logo.svg" alt="Berk Ülke Games Logo" width="40" height="40">
+            <span class="brand-text">Berk Ülke <span>Games</span></span>
+          </a>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin:0; max-width:300px;" data-i18n="footer.tagline">
+            Oynaması keyifli, unutması zor mobil oyunlar geliştiren bağımsız oyun stüdyosu.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.gamesHeading">Oyunlar</h4>
+          <ul class="footer-links">
+            <li><a href="https://play.google.com/store/apps/details?id=com.berkulke.kebapci" target="_blank" rel="noopener noreferrer">Kebapçı (Google Play)</a></li>
+            <li><a href="#oyunlar">Berber</a></li>
+            <li><a href="#oyunlar">Kasaba</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.gamePrivacyHeading">Oyun Gizlilik Politikaları</h4>
+          <ul class="footer-links">
+            <li><a href="/kebapci/gizlilik/" data-i18n="footer.kebapciPrivacy">Kebapçı Gizlilik Politikası</a></li>
+            <li><a href="/berber/gizlilik/" data-i18n="footer.berberPrivacy">Berber Gizlilik Politikası</a></li>
+            <li><a href="/kasaba/gizlilik/" data-i18n="footer.kasabaPrivacy">Kasaba Gizlilik Politikası</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer.studioHeading">Stüdyo & Yasal</h4>
+          <ul class="footer-links">
+            <li><a href="/gizlilik/" data-i18n="footer.privacy">Gizlilik Politikası</a></li>
+            <li><a href="/kullanim-kosullari/" data-i18n="footer.terms">Kullanım Koşulları</a></li>
+            <li><a href="/app-ads.txt">app-ads.txt</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Berk Ülke Games. <span data-i18n="footer.rights">Tüm hakları saklıdır.</span></span>
+        <span>oyunlar.berkulke.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ekran görüntüsü önizleme">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" width="1200" height="675">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption" style="font-weight:700; color:var(--text-primary);"></span>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Kapat">×</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
 </body>
 </html>

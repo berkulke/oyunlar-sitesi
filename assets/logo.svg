@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Berk Ülke Games Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b2642"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="50%" stop-color="#ff8c24"/>
+      <stop offset="100%" stop-color="#e85d04"/>
+    </linearGradient>
+    <linearGradient id="shineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded studio emblem badge -->
+  <rect x="6" y="6" width="108" height="108" rx="28" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="4"/>
+  <path d="M18 32 C18 19 25 14 38 14 L82 14 C95 14 102 19 102 32 L102 48 C76 58 44 58 18 48 Z" fill="url(#shineGrad)"/>
+  <!-- Stylized gamepad / crown spark mark -->
+  <path d="M34 40 C34 33 40 28 47 28 L66 28 C78 28 86 35 86 45 C86 52 82 57 76 59 C83 61 88 67 88 75 C88 86 79 93 66 93 L47 93 C40 93 34 88 34 81 Z" fill="url(#goldGrad)"/>
+  <!-- Inner cutouts forming stylized B + play triangle -->
+  <path d="M48 41 L64 41 C69 41 72 44 72 48 C72 52 69 54 64 54 L48 54 Z" fill="#0d1426"/>
+  <path d="M48 66 L66 66 C71 66 74 69 74 73.5 C74 78 71 80.5 66 80.5 L48 80.5 Z" fill="#0d1426"/>
+  <!-- Play spark accent -->
+  <polygon points="56,69 66,73.5 56,78" fill="#ffd166"/>
+  <!-- Top right star sparkle -->
+  <path d="M93 20 L95.5 26.5 L102 29 L95.5 31.5 L93 38 L90.5 31.5 L84 29 L90.5 26.5 Z" fill="#ffd166"/>
+</svg>
